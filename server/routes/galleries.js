@@ -1,0 +1,15 @@
+import {Router} from 'express';
+import * as galleries from '../controllers/galleries.js';
+import {requireAuth} from '../middleware/auth.js';
+const router=Router();
+router.get('/',galleries.list);
+router.get('/:id',galleries.get);
+router.post('/',requireAuth,galleries.create);
+router.put('/:id',requireAuth,galleries.update);
+router.delete('/:id',requireAuth,galleries.remove);
+router.post('/:id/artworks',requireAuth,galleries.addArtwork);
+router.put('/:id/artworks/:artId',requireAuth,galleries.editArtwork);
+router.delete('/:id/artworks/:artId',requireAuth,galleries.deleteArtwork);
+router.post('/:id/favorite',requireAuth,galleries.save);
+router.delete('/:id/favorite',requireAuth,galleries.unsave);
+export default router;
