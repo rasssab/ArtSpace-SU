@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtSpace — A gallery without walls</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="header">
+  <a class="wordmark" href="#explore" aria-label="ArtSpace home"><span class="mark">a.</span> artspace<span class="dot">.</span></a>
+  <nav aria-label="Main navigation"><button data-view="explore" class="nav active">Explore</button><button data-view="saved" class="nav">Saved exhibitions</button><button data-view="studio" class="nav">My studio</button></nav>
+  <div class="header-right"><button id="account" class="account" data-action="auth">Sign in</button><button class="primary header-create" data-action="create">＋ Create exhibition</button></div>
+</header>
+<main>
+  <section id="hero" class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span></span> A DIGITAL ART EXPERIENCE</div><h1>A gallery<br>without <em>walls.</em></h1><p>Step inside virtual exhibitions, discover original art and create a space of your own.</p><button class="primary" data-action="featured">Enter featured exhibition <span>↗</span></button><button class="text-link" data-action="browse">Explore all exhibitions ↓</button></div>
+    <div class="hero-visual" aria-label="Preview of three original framed digital paintings in a museum">
+      <div class="gallery-wall"><div class="wall-light"></div><div class="picture p1"><img src="/assets/dune-echo.jpg" alt="Dune Echo artwork"></div><div class="picture p2"><img src="/assets/blue-pavilion.jpg" alt="Blue Pavilion artwork"></div><div class="picture p3"><img src="/assets/botanical-signal.jpg" alt="Botanical Signal artwork"></div><div class="plaque plaque1"></div><div class="plaque plaque2"></div><div class="plaque plaque3"></div></div>
+      <div class="gallery-floor"></div><div class="bench"></div><div class="hero-caption"><span class="tag">3D EXPERIENCE</span><strong>The shape of silence</strong></div>
+    </div>
+  </section>
+  <section id="collection" class="collection">
+    <div class="section-head"><div><div class="eyebrow muted" id="view-label">CURATED COLLECTION</div><h2 id="heading">Discover exhibitions</h2><p id="subheading">Art, architecture and imagination — a different perspective in every room.</p></div><div class="collection-actions"><button class="outline" id="reset" hidden>Reset filters</button><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search exhibitions…" aria-label="Search exhibitions"></label></div></div>
+    <div class="filter-bar"><div class="filters" id="filters"><button class="filter active" data-category="">All exhibitions</button><button class="filter" data-category="Abstract">Abstract</button><button class="filter" data-category="Landscape">Landscape</button><button class="filter" data-category="Minimalism">Minimalism</button><button class="filter" data-category="Photography">Photography</button><button class="filter" data-category="Mixed media">Mixed media</button></div><span id="count" class="muted">Loading…</span></div>
+    <div id="feedback" role="status" aria-live="polite"></div><div id="cards" class="cards"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+  <section class="studio-banner" id="studio-banner"><div><span class="eyebrow">YOUR CREATIVE SPACE</span><h2>Make room for your ideas.</h2><p>Upload your work, choose a room style, and share your own exhibition.</p></div><button class="primary" data-action="create">Start creating ↗</button></section>
+  <footer><a class="wordmark" href="#explore"><span class="mark">a.</span> artspace<span class="dot">.</span></a><span>Student project · Satbayev University · CSE8603</span></footer>
+</main>
+<dialog id="modal"><div class="modal-inner"><button class="close" data-action="close" aria-label="Close">×</button><div id="modal-body"></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
