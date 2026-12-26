@@ -17,4 +17,4 @@ FROM (VALUES
 ('Form & feeling','Soft Geometry','ArtSpace Studio','Overlapping blocks, curves and a restrained palette.','soft-geometry'),
 ('Form & feeling','Red Contours','ArtSpace Studio','A rhythmic study of irregular topographic lines.','red-contours'),
 ('Form & feeling','Orbital','ArtSpace Studio','Interwoven orbits frame a quiet central sphere.','orbital')
-) AS v(gallery,title,artist,description,file) JOIN galleries g ON g.title=v.gallery;
+) AS v(gallery,title,artist,description,file) JOIN galleries g ON g.title=v.gallery ORDER BY g.id, CASE v.file WHEN 'dune-echo' THEN 1 WHEN 'blue-pavilion' THEN 2 WHEN 'botanical-signal' THEN 3 WHEN 'nocturne' THEN 1 WHEN 'olive-ridge' THEN 2 WHEN 'still-life' THEN 3 WHEN 'soft-geometry' THEN 1 WHEN 'red-contours' THEN 2 ELSE 3 END;
