@@ -1,0 +1,55 @@
+@base = http://localhost:3000/api
+@token = REPLACE_WITH_TOKEN
+@id = REPLACE_WITH_GALLERY_ID
+
+### Health
+GET {{base}}/health
+
+### Login (copy returned JWT)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"rasul@demo.local","password":"ArtDemo2026!"}
+
+### List public galleries plus own drafts
+GET {{base}}/galleries
+Authorization: Bearer {{token}}
+
+### Create a gallery
+POST {{base}}/galleries
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"title":"Digital room","description":"A study of color and form.","category":"Abstract","theme":"Ivory","published":false}
+
+### Read
+GET {{base}}/galleries/{{id}}
+Authorization: Bearer {{token}}
+
+### Update and publish
+PUT {{base}}/galleries/{{id}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"title":"Digital room updated","description":"A study of color and form.","category":"Abstract","theme":"Charcoal","published":true}
+
+### Favorite
+POST {{base}}/galleries/{{id}}/favorite
+Authorization: Bearer {{token}}
+
+### Unsave
+DELETE {{base}}/galleries/{{id}}/favorite
+Authorization: Bearer {{token}}
+
+### Delete
+DELETE {{base}}/galleries/{{id}}
+Authorization: Bearer {{token}}
+
+### Not found
+GET {{base}}/galleries/999999
+
+### Unauthorized
+POST {{base}}/galleries
+Content-Type: application/json
+
+{}
